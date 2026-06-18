@@ -105,6 +105,23 @@ http://127.0.0.1:8000/
 * Multi-user role management
 * Enhanced security and audit logs
 
+## Screenshots
+
+### Login Page
+![Login](screenshots/login.PNG)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.PNG)
+
+### Upload Certificates
+![Upload](screenshots/upload.PNG)
+
+### Certificate Preview
+![Preview](screenshots/preview.PNG)
+
+### Generated Certificates
+![Certificates](screenshots/certificates.PNG)
+
 ## Author
 
 Kalpana D
