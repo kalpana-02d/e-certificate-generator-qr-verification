@@ -1,0 +1,43 @@
+{% extends 'certificates/base.html' %}
+{% block content %}
+<h2 class="mb-4 text-gradient">Dashboard</h2>
+
+<div class="row g-4">
+  <!-- Total Certificates -->
+  <div class="col-md-4">
+    <div class="glass-card text-center p-4">
+      <i class="bi bi-file-earmark-text-fill fs-1 text-gradient"></i>
+      <h4 class="mt-2">Total Certificates</h4>
+      <p class="fs-4 fw-bold">{{ total_certificates }}</p>
+    </div>
+  </div>
+
+  <!-- Total Students -->
+  <div class="col-md-4">
+    <div class="glass-card text-center p-4">
+      <i class="bi bi-people-fill fs-1 text-gradient"></i>
+      <h4 class="mt-2">Total Students</h4>
+      <p class="fs-4 fw-bold">{{ total_students }}</p>
+    </div>
+  </div>
+
+  <!-- Events Conducted -->
+  <div class="col-md-4">
+    <div class="glass-card text-center p-4">
+      <i class="bi bi-calendar-event-fill fs-1 text-gradient"></i>
+      <h4 class="mt-2">Events Conducted</h4>
+      <p class="fs-4 fw-bold">{{ total_events }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mt-3">
+  <div class="col-md-6">
+    <a href="{% url 'upload' %}" class="btn btn-light btn-lg w-100"><i class="bi bi-upload me-2"></i> Upload Certificates</a>
+  </div>
+  <div class="col-md-6">
+    <a href="{% url 'list_certificates' %}" class="btn btn-light btn-lg w-100"><i class="bi bi-file-earmark-text me-2"></i> View Certificates</a>
+  </div>
+</div>
+{% endblock %}

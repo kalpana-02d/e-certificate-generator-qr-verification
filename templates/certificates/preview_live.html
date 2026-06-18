@@ -1,0 +1,73 @@
+{% extends 'certificates/base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-center">
+  <div class="glass-card p-4 mb-5" style="max-width: 750px; text-align: center; font-family: 'Times New Roman', Times, serif;">
+
+    <!-- College Logo & Name -->
+    <img src="{{ college_logo|default:'/static/images/default_logo.png' }}" alt="College Logo" class="mb-2" style="max-height: 100px;">
+    <h3 style="font-weight: bold; font-size: 22px; margin-bottom: 2px;">{{ college_name }}</h3>
+    <p style="font-size: 14px; margin-bottom: 20px;">{{ college_details }}</p>
+
+    <!-- CSV Preview Content -->
+    <p style="font-size: 16px;">
+      This is to certify that
+      <strong id="student_name">{{ row.student_name }}</strong> has participated in the
+      <strong id="event_name">{{ row.event_name }}</strong> event conducted by the
+      <strong id="department_name">{{ department_name|default:'__________' }}</strong> department
+      on <strong id="issued_date">{{ issued_date|default:today }}</strong>.
+    </p>
+
+    <!-- Form to update Department & Date -->
+    <form action="{% url 'generate_certificates' %}" method="post" class="mt-4 text-center">
+      {% csrf_token %}
+      <div class="mb-2">
+        <label>Department Name:</label>
+        <input type="text" id="input_department" name="department_name" value="{{ department_name|default:'' }}" placeholder="Enter Department">
+      </div>
+      <div class="mb-2">
+        <label>Issued Date:</label>
+        <input type="date" id="input_date" name="issued_date" value="{{ issued_date|default:today }}">
+      </div>
+
+      <!-- Generate Certificates Button -->
+      <button type="submit" class="btn btn-primary btn-lg mt-3">Generate Certificates</button>
+    </form>
+
+    <!-- Bottom Section: Staff Signature + QR Code -->
+    <div class="d-flex justify-content-between mt-5">
+      <div style="width:150px; font-size:14px; text-align:center; border-top:1px solid #000; padding-top:5px;">
+        Staff Signature
+      </div>
+      <div style="width:100px; height:100px; border:1px dashed #ccc; display:flex; align-items:center; justify-content:center;">
+        QR Code
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const deptInput = document.getElementById('input_department');
+    const dateInput = document.getElementById('input_date');
+
+    const deptPreview = document.getElementById('department_name');
+    const datePreview = document.getElementById('issued_date');
+
+    // Initialize preview with current values
+    deptPreview.textContent = deptInput.value || '__________';
+    datePreview.textContent = dateInput.value || 'DD/MM/YYYY';
+
+    // Live update as user types
+    deptInput.addEventListener('input', () => {
+        deptPreview.textContent = deptInput.value || '__________';
+    });
+
+    dateInput.addEventListener('input', () => {
+        datePreview.textContent = dateInput.value || 'DD/MM/YYYY';
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'certificates/base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Certificate</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    .box { max-width: 500px; margin: auto; padding: 20px; border-radius: 10px;
+           box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .valid { color: green; font-size: 24px; font-weight: bold; }
+    .invalid { color: red; font-size: 24px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    {% if valid %}
+      <h2 class="valid">✅ Certificate is VALID</h2>
+      <p><strong>Name:</strong> {{ certificate.student_name }}</p>
+      <p><strong>Event:</strong> {{ certificate.event_name }}</p>
+      <p><strong>Department:</strong> {{ certificate.department }}</p>
+      <p><strong>Issued Date:</strong> {{ certificate.issued_date }}</p>
+    {% else %}
+      <h2 class="invalid">❌ Invalid Certificate</h2>
+      <p>This certificate number is not found or has been tampered with.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
+{% endblock %}

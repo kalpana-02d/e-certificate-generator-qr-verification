@@ -1,0 +1,46 @@
+{% extends 'certificates/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="glass-card text-center mt-5" style="font-family:'Times New Roman', Times, serif; max-width: 750px; margin: auto;">
+
+  <!-- College Logo -->
+  <img src="{% static 'certificates/images/clg logo.jpg' %}" alt="College Logo" style="max-height:100px; margin-bottom:10px;">
+  <h2 style="margin-bottom:5px;">Nehru Memorial College (Autonomous)</h2>
+  <p style="font-size:14px; margin-bottom:20px;">
+    Nationally reaccredited with "A+" grade by NAAC, Puthanampatti - 621007 Tiruchirapalli, Tamil Nadu, India | nmc.ac.in
+  </p>
+
+  <!-- Certificate Content -->
+  <p style="font-size:16px; margin:30px 0;">
+    This is to certify that <strong>{{ certificate.student_name }}</strong> has participated in 
+    <strong>{{ certificate.event_name }}</strong> conducted by the 
+    <strong>{{ certificate.department }}</strong> department on 
+    <strong>{{ certificate.issued_date|date:"d M Y" }}</strong>.
+  </p>
+
+  <!-- Signature + QR Code -->
+  <div class="d-flex justify-content-between align-items-center mt-5" style="padding:0 40px;">
+    <div style="text-align:center;">
+      {% if certificate.signature %}
+        <img src="{{ certificate.signature.url }}" alt="Staff Signature" style="width:150px; height:auto;">
+      {% else %}
+        <div style="width:150px; border-top:1px solid #000; margin-top:30px;"></div>
+      {% endif %}
+      <p style="margin-top:5px;">Staff Signature</p>
+    </div>
+
+    <div style="text-align:center;">
+      {% if certificate.qr_code %}
+        <img src="{{ certificate.qr_code.url }}" alt="QR Code" style="width:120px; height:120px;">
+      {% else %}
+        <!-- Fallback QR using Google Chart if QR image missing -->
+        <img src="https://chart.googleapis.com/chart?cht=qr&chs=120x120&chl={{ request.build_absolute_uri|cut:'preview' }}verify/{{ certificate.id }}/" 
+        alt="QR Code" style="width:120px; height:120px;">
+      {% endif %}
+      <p style="font-size:12px; margin-top:5px;">Scan for verification</p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

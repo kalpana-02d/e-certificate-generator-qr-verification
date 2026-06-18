@@ -1,0 +1,75 @@
+{% extends 'certificates/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .gap-3 form {
+    display: inline-block;
+  }
+  .btn-lg {
+    font-size: 1.1rem;
+    padding: 10px 25px;
+    border-radius: 10px;
+  }
+</style>
+
+<h2 class="mb-4 text-gradient">Certificates</h2>
+<!-- Search Box -->
+<div class="mb-3 text-center">
+  <form method="get" action="{% url 'list_certificates' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name, email, or event" style="padding:5px; width:250px;">
+    <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+    {% if query %}
+      <a href="{% url 'list_certificates' %}" class="btn btn-light btn-sm ms-2">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+
+<!-- ACTION BUTTONS (Download ZIP + Send Email) -->
+<div class="d-flex justify-content-center mb-4 gap-3">
+  <form action="{% url 'download_certificates_zip' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary btn-lg">
+      ⬇️ Download All Certificates (ZIP)
+    </button>
+  </form>
+
+  <form action="{% url 'send_certificates_email' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-success btn-lg">
+      📧 Send Certificates via Email
+    </button>
+  </form>
+</div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Student Name</th>
+      <th>Event</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for cert in certificates %}
+    <tr>
+      <td>{{ cert.id }}</td>
+      <td>{{ cert.student_name }}</td>
+      <td>{{ cert.event_name }}</td>
+      <td>{{ cert.issued_date|date:"d M Y" }}</td>
+      <td>
+        <a href="{% url 'preview_certificate' cert.id %}" class="btn btn-light btn-sm">Preview</a>
+        <a href="{% url 'download_certificate' cert.id %}" class="btn btn-light btn-sm ms-1">Download</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center">No certificates available.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
